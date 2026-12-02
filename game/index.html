@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LONGER — the word game where every word must be longer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOW TO PLAY -->
+  <section id="howto" class="screen">
+    <h1 class="logo">LON<span class="logo-accent">G</span>ER</h1>
+    <p class="tagline">The word game where every word must be <strong>longer</strong> than the last.</p>
+    <div class="rules">
+      <div class="rule"><span class="rule-num">1</span><p><strong>Trace words</strong> on the 5&times;5 grid. Drag across touching letters — up, down, sideways or diagonal.</p></div>
+      <div class="rule"><span class="rule-num">2</span><p><strong>Each word must be longer</strong> than the one before it. First word: 3+ letters. Then 4+, then 5+… and so on.</p></div>
+      <div class="rule"><span class="rule-num">3</span><p><strong>Used letters are replaced</strong> with fresh ones, so the board keeps changing under you.</p></div>
+      <div class="rule"><span class="rule-num">4</span><p><strong>2 minutes.</strong> A wrong word or one that is too short costs a mistake — 3 mistakes ends the round.</p></div>
+      <div class="rule"><span class="rule-num">5</span><p><strong>Chain words to build your combo.</strong> Every word in a row multiplies your points — up to &times;5.</p></div>
+    </div>
+    <button id="start-btn" class="big-btn">Start playing</button>
+    <p class="controls-note">Mouse or touch: drag across letters. Keyboard: Enter to play a word, Backspace to clear.</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen hidden">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">Time</span><span id="timer" class="hud-value">2:00</span></div>
+      <div class="hud-item"><span class="hud-label">Combo</span><span id="combo" class="hud-value">&times;1</span></div>
+      <div class="hud-item"><span class="hud-label">Mistakes</span><span id="mistakes" class="hud-value">● ● ●</span></div>
+    </div>
+    <div class="timebar"><div id="timebar-fill"></div></div>
+    <div class="next-word">Next word: <strong id="required">3+ letters</strong></div>
+    <div id="grid" class="grid" aria-label="Letter grid"></div>
+    <div id="trace-word" class="trace-word">&nbsp;</div>
+    <div id="feedback" class="feedback">Trace a word to begin.</div>
+    <div class="actions">
+      <button id="clear-btn" class="small-btn">Clear</button>
+      <button id="submit-btn" class="small-btn primary">Play word</button>
+    </div>
+    <div class="found">
+      <h2>Words found <span id="found-count">0</span></h2>
+      <ul id="found-list"></ul>
+    </div>
+  </section>
+
+  <!-- END OF ROUND -->
+  <section id="end" class="screen hidden">
+    <h1 class="logo small">Round over!</h1>
+    <p class="tagline" id="end-reason">Time's up.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Final score</span><span id="final-score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Words found</span><span id="final-words" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Longest word</span><span id="final-longest" class="stat-value">—</span></div>
+      <div class="stat"><span class="stat-label">Best combo</span><span id="final-combo" class="stat-value">&times;1</span></div>
+    </div>
+    <h2>Your words</h2>
+    <ul id="final-list" class="found-list-end"></ul>
+    <button id="again-btn" class="big-btn">Play again</button>
+  </section>
+
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
